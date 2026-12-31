@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     const toggle = document.querySelector(".nav-toggle");
     const menu = document.querySelector(".nav-menu");
-    const links = document.querySelectorAll(".nav-menu a");
+    const navigation = document.querySelector(".nav-shell");
 
     const closeMenu = () => {
         menu?.classList.remove("is-open");
@@ -9,7 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
         toggle?.setAttribute("aria-label", "Open navigation");
     };
 
-    if (toggle && menu) {
+    if (navigation && toggle && menu) {
+        navigation.classList.add("enhanced");
         toggle.addEventListener("click", () => {
             const isOpen = menu.classList.toggle("is-open");
             toggle.setAttribute("aria-expanded", String(isOpen));
@@ -23,17 +24,23 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
+        // Close on outside taps or when focus leaves the navigation.
+        const dismiss = (event) => {
+            if (menu.classList.contains("is-open") && !navigation.contains(event.target)) {
+                closeMenu();
+            }
+        };
+        document.addEventListener("pointerdown", dismiss);
+        document.addEventListener("focusin", dismiss);
+        navigation.addEventListener("click", (event) => {
+            if (event.target.closest("a")) closeMenu();
+        });
+
         // Clear the expanded state when the full navigation becomes visible.
         new ResizeObserver(() => {
             if (toggle.offsetWidth === 0) closeMenu();
         }).observe(toggle);
     }
-
-    links.forEach((link) => {
-        link.addEventListener("click", () => {
-            closeMenu();
-        });
-    });
 
     document.querySelectorAll('a[href^="http"], a[href$=".pdf"]').forEach((link) => {
         link.setAttribute("target", "_blank");

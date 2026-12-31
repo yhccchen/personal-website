@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yu-Hsiang Chen</title>
     <meta name="description" content="Yu-Hsiang Chen studies efficient learning and robustness in autonomous systems through datasets and benchmarks, controllable generative models, and multimodal adaptation.">
-    <link rel="stylesheet" href="styles.css?v=23"></head>
+    <link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=24">
+</head>
 <body id="top">
     <header class="site-header">
         <nav class="nav-shell" aria-label="Primary navigation">
@@ -30,7 +33,7 @@
         <section class="hero section" id="about">
             <div class="section-inner hero-inner">
                 <div class="hero-photo">
-                    <img src="portrait.webp" width="420" height="564" alt="Portrait of Yu-Hsiang Chen" class="profile-photo" fetchpriority="high">
+                    <img src="portrait.webp" width="768" height="1024" alt="Portrait of Yu-Hsiang Chen" class="profile-photo" fetchpriority="high">
                 </div><div class="hero-copy">
                     <p class="hero-intro">I am a research intern at <a class="org" href="https://www.synology.com/en-us/surveillance">Synology</a>. Previously, I was a visiting researcher at <a class="org" href="https://www.berkeley.edu/">UC Berkeley</a>’s <a class="org" href="https://msc.berkeley.edu/">MSC Lab</a>, where I worked with <a href="https://me.berkeley.edu/people/masayoshi-tomizuka/">Prof. Masayoshi Tomizuka</a>. I earned my M.S. in <span class="together">Computer Science</span> from <a class="org" href="https://www.nycu.edu.tw/nycu/en/">National Yang Ming Chiao Tung University</a> under the supervision of <a href="https://sites.google.com/site/yitingchen0524/home">Prof. Yi-Ting Chen</a> and my B.B.A. from <a class="org" href="https://www.nthu.edu.tw/">National Tsing Hua University</a>.</p>
                     <p>I’m fascinated by how autonomous systems can <strong>learn from limited experience and handle situations they’ve never seen before.</strong></p>
@@ -56,7 +59,7 @@
 
         <section class="section news-section">
             <div class="section-inner split-section">
-                <h2 class="section-title">News</h2>
+                <h2 id="news-title" class="section-title">News</h2>
                 <div class="news-content">
                     <ul class="news-list" id="news-list">
                         <li>
@@ -84,8 +87,8 @@
                             <span><strong>HetroD</strong> was accepted to ICRA 2026.</span>
                         </li>
                     </ul>
-                    <button class="news-toggle" type="button" aria-controls="news-list" aria-expanded="false" hidden>
-                        <span>View all</span>
+                    <button aria-labelledby="news-action news-title" class="news-toggle" type="button" aria-controls="news-list" aria-expanded="false" hidden>
+                        <span id="news-action">View all</span>
                         <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                     </button>
                 </div>
@@ -99,7 +102,7 @@
                         <p class="question">How can we make face recognition robust to large pose variations on edge devices?</p>
                         <div class="publication-copy">
                             <p class="pub-status">In submission</p>
-                            <h3>LoVE: Low-Cost Veto for Pose-Robust Face Recognition on the Edge</h3>
+                            <h3>LoVE: <span class="together">Low-Cost</span> Veto for <span class="together">Pose-Robust</span> Face Recognition on the Edge</h3>
                             <p class="authors"><span><strong>Yu-Hsiang Chen</strong></span></p>
                             <p class="author-note">Single-author work</p>
                             <p class="pub-links"><a href="media/LoVE.pdf" aria-label="LoVE paper (PDF)">Paper</a></p>
@@ -110,7 +113,7 @@
                     </article>
                     <article class="publication publication-with-teaser"><p class="question">What if we could shape realistic traffic for AV testing with just words, sketches, or latent codes?</p>
                         <div class="publication-copy">
-                        <p class="pub-status">ECCV 2026</p><h3>ECoSim: Data Efficient Fine-Tuning for Controllable Traffic Simulation</h3>
+                        <p class="pub-status">ECCV 2026</p><h3>ECoSim: Data Efficient <span class="together">Fine-Tuning</span> for Controllable Traffic Simulation</h3>
                         <p class="authors"><span><strong>Yu-Hsiang Chen*</strong></span>, <span>Wei-Jer Chang*</span>, <span>Yi-Ting Chen</span>, <span>Masayoshi Tomizuka</span></p>
                         <p class="author-note">* (equal contribution)</p>
                         <p class="pub-links"><a href="https://arxiv.org/abs/2607.00545">Paper</a><span aria-hidden="true">·</span><a href="https://ecosim-web.github.io/">Project</a></p>
@@ -118,33 +121,33 @@
                         <a class="publication-teaser" href="https://ecosim-web.github.io/">
                             <img src="media/ECoSim-teaser.webp" width="840" height="463" alt="ECoSim sketch, latent, and text controls for traffic simulation" loading="lazy" decoding="async">
                         </a>
-                    </article><article class="publication publication-with-teaser"><p class="question">How do we test self-driving cars in the chaos of heterogeneous traffic?</p>
+                    </article><article class="publication publication-with-teaser"><p class="question">How do we test <span class="together">self-driving</span> cars in the chaos of heterogeneous traffic?</p>
                         <div class="publication-copy">
-                        <p class="pub-status">ICRA 2026</p><h3>HetroD: A High-Fidelity Drone Dataset and Benchmark for Autonomous Driving in Heterogeneous Traffic</h3>
+                        <p class="pub-status">ICRA 2026</p><h3>HetroD: A <span class="together">High-Fidelity</span> Drone Dataset and Benchmark for Autonomous Driving in Heterogeneous Traffic</h3>
                         <p class="authors"><span><strong>Yu-Hsiang Chen</strong></span>, <span>Wei-Jer Chang</span>, <span>Christian Kotulla</span>, <span>Thomas Keutgens</span>, <span>Steffen Runde</span>, <span>Tobias Moers</span>, <span>Christoph Klas</span>, <span>Wei Zhan</span>, <span>Masayoshi Tomizuka</span>, <span>Yi-Ting Chen</span></p>
                         <p class="pub-links"><a href="https://arxiv.org/abs/2602.03447">Paper</a><span aria-hidden="true">·</span><a href="https://hetroddata.github.io/HetroD/">Project</a></p>
                         </div>
                         <a class="publication-teaser" href="https://hetroddata.github.io/HetroD/">
                             <img src="media/HetroD-teaser.webp" width="802" height="426" alt="HetroD drone dataset, heterogeneous traffic maneuvers, and benchmark tasks" loading="lazy" decoding="async">
                         </a>
-                    </article></div></div></section><section id="workshops"><h2>Workshops &amp; Challenges</h2><p class="intro">Some of our favorite ideas start with a simple “what if?”</p><div><div><article class="publication"><p class="question">Can we steer how a self-driving car reacts to rare events by tweaking its internal activations?</p>
+                    </article></div></div></section><section id="workshops"><h2>Workshops &amp; Challenges</h2><p class="intro">Some of our favorite ideas start with a simple “what if?”</p><div><div><article class="publication"><p class="question">Can we steer how a <span class="together">self-driving</span> car reacts to rare events by tweaking its internal activations?</p>
                         <div class="publication-copy">
-                            <p class="pub-status">ECCV 2026 DriveX Workshop</p><h3>On the Feasibility of Activation Steering for End-to-End Driving</h3>
+                            <p class="pub-status">ECCV 2026 DriveX Workshop</p><h3>On the Feasibility of Activation Steering for <span class="together">End-to-End</span> Driving</h3>
                             <p class="authors"><span>Shu-Wei Lu</span>, <span>Jinsu Yoo</span>, <span><strong>Yu-Hsiang Chen</strong></span>, <span>Yi-Hsuan Tsai</span>, <span>Wei-Lun Chao</span>, <span>Yi-Ting Chen</span></p>
                             <p class="pub-links"><a href="https://openreview.net/pdf?id=fYoW8cS84a">Paper</a></p>
                         </div>
-                    </article><article class="publication publication-with-teaser"><p class="question">Can vision-language models understand road geometry and traffic behavior?</p>
+                    </article><article class="publication publication-with-teaser"><p class="question">Can <span class="together">vision-language</span> models understand road geometry and traffic behavior?</p>
                         <div class="publication-copy">
-                        <p class="pub-status">ICCV 2025 DriveX Workshop</p><h3>V2X-based Logical Scenario Understanding with Vision-Language Models</h3>
+                        <p class="pub-status">ICCV 2025 DriveX Workshop</p><h3><span class="together">V2X-based</span> Logical Scenario Understanding with <span class="together">Vision-Language</span> Models</h3>
                         <p class="authors"><span>Cheng-Liang Chi</span>, <span>Zi-Hui Li</span>, <span><strong>Yu-Hsiang Chen</strong></span>, <span>Yi-Ting Chen</span></p>
                         <p class="pub-links"><a href="media/publication3.pdf">Paper</a></p>
                         </div>
                         <a class="publication-teaser" href="media/publication3.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read the V2X scenario understanding paper (PDF)">
                             <img src="media/V2X-teaser.webp" width="717" height="600" alt="Drone-view and ego-view video evaluation pipeline for vision-language models" loading="lazy" decoding="async">
                         </a>
-                    </article><article class="publication publication-featured"><p class="question">Can we teach a self-driving car to follow instructions without retraining the entire model?</p>
+                    </article><article class="publication publication-featured"><p class="question">Can we teach a <span class="together">self-driving</span> car to follow instructions without retraining the entire model?</p>
                         <div class="publication-copy">
-                            <p class="pub-status">CVPR 2026 doScenes Instructed Driving Challenge</p><h3>NudgeVAD: Language-Nudged End-to-End Driving via FiLM Residuals</h3>
+                            <p class="pub-status">CVPR 2026 doScenes Instructed Driving Challenge</p><h3>NudgeVAD: <span class="together">Language-Nudged</span> <span class="together">End-to-End</span> Driving via FiLM Residuals</h3>
                             <p class="authors"><span>Chieh-Chi Yang*</span>, <span><strong>Yu-Hsiang Chen*</strong></span>, <span>Yi-Ting Chen</span></p>
                             <p class="author-note">* (equal contribution)</p>
                             <p class="placement"><strong>1st Place</strong> — Ablation Track <span aria-hidden="true">·</span> <strong>Runner-up</strong> — Full Multimodal Track</p>
@@ -202,7 +205,7 @@
                 </div>
             </details>
 
-        <section id="awards"><div class="heading"><h2>Awards</h2><button hidden aria-expanded="false" aria-controls="more">View all</button></div><ul class="plain-list"><li><strong>Five-time Presidential Award Recipient</strong>, National Tsing Hua University</li><li><strong>Outstanding Graduate Award</strong>, National Tsing Hua University, 2024</li></ul><ul id="more" class="plain-list"><li><strong>Overseas Internship Scholarship for Outstanding Students</strong>, Ministry of Education, Taiwan, 2024</li><li><strong>College Student Research Scholarship</strong>, National Science and Technology Council, Taiwan, 2023</li></ul></section>
+        <section id="awards"><div class="heading"><h2 id="awards-title">Awards</h2><button id="award-action" aria-labelledby="award-action awards-title" hidden aria-expanded="false" aria-controls="more">View all</button></div><ul class="plain-list"><li><strong>Five-time Presidential Award Recipient</strong>, National Tsing Hua University</li><li><strong>Outstanding Graduate Award</strong>, National Tsing Hua University, 2024</li></ul><ul id="more" class="plain-list"><li><strong>Overseas Internship Scholarship for Outstanding Students</strong>, Ministry of Education, Taiwan, 2024</li><li><strong>College Student Research Scholarship</strong>, National Science and Technology Council, Taiwan, 2023</li></ul></section>
 
         <section id="service"><h2>Academic Service</h2>
                 <ul class="plain-list">
@@ -233,6 +236,6 @@
         <p>&copy; 2026</p>
     </footer>
 
-    <script src="script.js?v=23"></script>
+    <script src="script.js?v=24"></script>
 </body>
 </html>

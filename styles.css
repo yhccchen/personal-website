@@ -26,7 +26,7 @@ body {
   max-width:900px; width:calc(100% - clamp(36px, 9vw, 96px)); margin:auto;
   color:var(--text); background:#fff;
   font: 415 1.0625rem/1.47 "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  -webkit-text-size-adjust:100%;
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
 }
 h1,h2,h3,p,ol,ul {padding:0; margin:0}
 ul,ol {list-style:none}
@@ -57,10 +57,13 @@ summary:hover {color:var(--blue)}
 .site-name {font-size:1.94rem; font-weight:595; padding-top:.12em; min-width:0}
 .brand,.nav-menu a,.org,.career a {color:inherit}
 .brand:hover {text-decoration:none}
-.nav-menu {gap:clamp(24px,2.5vw,32px); font-size:.925rem; font-weight:505; flex-shrink:0}
-.nav-menu a {display:inline-block; padding:10px 0}
+.nav-menu {max-width:100%; flex-wrap:wrap; gap:clamp(24px,2.5vw,32px); font-size:.925rem; font-weight:505; flex-shrink:0}
+.nav-menu a {display:flex; align-items:center; min-height:44px; padding-block:8px}
 a:hover {color:var(--blue)}
 .nav-toggle {display:none}
+.nav-toggle[aria-expanded="true"] span:first-child {transform:translateY(5.5px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {opacity:0}
+.nav-toggle[aria-expanded="true"] span:last-child {transform:translateY(-5.5px) rotate(-45deg)}
 
 /* Profile */
 .hero {padding-block:30px}
@@ -86,6 +89,18 @@ a:hover {color:var(--blue)}
 .hero-actions a,.contact-links a,.pub-links a {display:inline-flex; align-items:center; min-height:28px}
 .hero-actions a::after {content:"↗"; font: .78em/1 Arial,sans-serif; margin-left:4px}
 .heading a,.heading button,.news-toggle {font-size:.945rem; font-weight:535; min-height:32px}
+.heading a {display:inline-flex; align-items:center}
+
+/* Keep controls easy to tap on touch laptops and landscape phones as well. */
+@media (any-pointer:coarse), (max-width:760px) {
+ .hero-actions a,.contact-links a,.pub-links a {
+   min-height:44px; min-width:44px; max-width:100%;
+ }
+ .heading a,.heading button,.news-toggle,.research summary,
+ #other-research summary,#education summary {min-height:44px; margin-block:-6px}
+ .hero-actions {margin-block:4px -6px}
+ .contact-links,.pub-links {margin-bottom:-6px}
+}
 
 /* Dated updates */
 .news-section {position:relative; padding-block:21px}
@@ -181,14 +196,18 @@ footer {text-align:center; padding-block:17px; color:var(--secondary); font-size
 @container (max-width:42rem) {
  .nav-shell {min-height:68px; flex-wrap:wrap; column-gap:10px}
  .site-name {flex:1 1 0; padding-block:.28em .16em}
- .nav-menu {display:none; flex-basis:100%; flex-wrap:wrap; gap:0 24px; padding-bottom:12px}
+ .nav-menu {flex-basis:100%; flex-wrap:wrap; gap:0 24px; padding-bottom:12px}
+ .nav-shell.enhanced .nav-menu:not(.is-open) {display:none}
  .nav-menu.is-open {display:flex; padding-top:3px}
- .nav-menu a {min-height:44px}
- .nav-toggle {flex:none; display:grid; place-content:center; width:44px; height:44px; margin-right:-10px; gap:4px}
+ .enhanced .nav-toggle {flex:none; display:grid; place-content:center; width:44px; height:44px; margin-right:-10px; gap:4px}
  .nav-toggle span {width:21px; height:1.5px; background:var(--ink)}
 }
 @container (max-width:52rem) {
- .hero-inner {grid-template-columns:minmax(0,1fr) 21%; gap:24px}
+ .hero {padding-block:24px}
+ .hero-inner {display:flow-root}
+ .hero-photo {float:right; width:22%; margin:4px 0 10px 24px}
+ .hero-actions {clear:both}
+ .publication h3 {text-wrap:balance}
  .career {--date:21%; --mark:74px}
  .career li {grid-template-columns:var(--date) var(--mark) minmax(0,1fr) 38%}
  .career b {padding-left:16px}
@@ -197,16 +216,9 @@ footer {text-align:center; padding-block:17px; color:var(--secondary); font-size
 @container (max-width:43.25rem) {
  main {--pad:22px}
  .hero {padding-block:22px}
- .hero-inner {display:flow-root}
- .hero-photo {float:right; width:min(27%,151px); margin:4px 0 10px 16px}
+ .hero-photo {width:min(27%,151px); margin-left:16px}
  .hero-actions {column-gap:14px}
- .heading a,.heading button,.news-toggle,.research summary,
- #other-research summary,#education summary {min-height:44px}
- .heading a,.heading button,.research summary,#other-research summary,#education summary {margin-block:-6px}
- .news-toggle {top:11px}
- .hero-actions a,.contact-links a,.pub-links a {
-   min-height:44px; min-width:44px; max-width:100%; justify-content:center;
- }
+ .hero-actions a,.contact-links a,.pub-links a {justify-content:center}
  .hero-actions a:first-child,.contact-links a:first-child {justify-content:flex-start}
  .hero-actions a:last-child {justify-content:flex-end}
  .pub-links a {justify-content:flex-start}
@@ -215,11 +227,12 @@ footer {text-align:center; padding-block:17px; color:var(--secondary); font-size
  .news-list li {grid-template-columns:4.0625rem minmax(0,1fr)}
  .news-list li+li {margin-top:9px}
  .news-list time {font-size:.84rem}
- .publication-with-teaser,.publication-featured {display:block}
- .publication-teaser,.publication-previews {max-width:310px; margin:15px auto 2px}
- .publication-teaser {display:block}
- .publication-teaser img,#workshops .publication-teaser img {max-height:200px}
- .question {font-size:1.28rem}
+ .publication-with-teaser,.publication-featured {
+   grid-template-columns:minmax(0,1fr) 30%; column-gap:3%;
+ }
+ .question {font-size:1.27rem}
+ .publication-previews {gap:8px}
+ .document-preview {font-size:.82rem}
  .career {--date:0px; --mark:68px}
  .career li {grid-template-columns:var(--mark) minmax(0,1fr) auto; min-height:72px; padding:10px 0; gap:0 14px}
  .mark {grid-area:1/1/3/2}
@@ -233,11 +246,39 @@ footer {text-align:center; padding-block:17px; color:var(--secondary); font-size
  .contact-links {column-gap:16px}
  .contact-links a:first-child {width:100%}
 }
+/* Below tablet width, read the question, see the result, then scan the citation. */
+@container (max-width:36rem) {
+ .publication-with-teaser,.publication-featured {
+   grid-template-columns:minmax(0,1fr);
+   reading-flow:grid-rows;
+ }
+ .publication-teaser,.publication-previews {
+   grid-row:2; justify-self:center; width:100%;
+   max-width:23rem; margin-bottom:16px;
+ }
+ .publication-previews {max-width:17rem; gap:14px}
+ .document-preview {font-size:.88rem}
+ .publication-teaser img {max-height:13rem}
+ #workshops .publication-teaser img {max-height:11.5rem}
+ .publication-copy {min-width:0}
+ .question {font-size:1.1875rem; line-height:1.29; margin-bottom:13px}
+ .publication {padding:17px 0 18px}
+ .publication+.publication {padding-top:21px}
+ .publication h3 {font-size:1.075rem}
+ .authors,.placement {font-size:.94rem}
+ .intro {text-wrap:balance}
+ .news-list.is-collapsible:not(.is-expanded) li:nth-child(n+3) {display:none}
+}
 @container (max-width:26rem) {
- .nav-menu.is-open {display:grid;grid-template-columns:1fr 1fr}
+ .nav-menu.is-open {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 }
 @container (max-width:30.75rem) {
+ .nav-shell {min-height:62px}
  .site-name {font-size:1.76rem}
+ .hero-copy {font-size:1rem; line-height:1.43}
+ .hero-photo {margin:3px 0 5px 14px}
+ .hero-intro+p,.availability {margin-top:8px}
+ .availability {font-size:.97rem}
  .hero-actions {column-gap:4px; margin-inline:-5px; justify-content:space-between; font-size:.925rem}
  .hero-actions a:first-child,.hero-actions a:last-child {justify-content:center}
  .hero-actions a:first-child {padding-left:4px}
@@ -247,11 +288,12 @@ footer {text-align:center; padding-block:17px; color:var(--secondary); font-size
  .news-list {font-size:.952rem}
  .news-list li {grid-template-columns:3.75rem minmax(0,1fr)}
  .news-list time {font-size:.81rem}
- .news-section {padding-block:18px}
- .news-toggle {top:8px}
- .hero {padding-block:19px}
- .intro {text-wrap:balance}
- .hero-actions {margin-top:4px}
+ .news-section {padding-block:16px}
+ .news-toggle {top:12px}
+ .news-list {margin-top:6px; line-height:1.42}
+ .news-list li+li {margin-top:7px}
+ .hero {padding-block:16px}
+ .hero-actions {margin-top:2px}
  .plain-list li {margin-top:10px}
  .career {--mark:64px}
  .career li {grid-template-columns:var(--mark) minmax(0,1fr); column-gap:16px; padding:11px 0}
@@ -267,8 +309,7 @@ footer {text-align:center; padding-block:17px; color:var(--secondary); font-size
  .timeline-item .degree-separator {display:none}
  #publications h2,#workshops h2 {font-size:1.69rem}
  #publications,#workshops {padding-top:23px}
- .question {text-wrap:balance}
- .publication {padding:17px 0 20px}
+ .news-section h2 {font-size:1.5rem}
  .contact-links {column-gap:12px}
 }
 @container (max-width:21.25rem) {
@@ -286,13 +327,13 @@ footer {text-align:center; padding-block:17px; color:var(--secondary); font-size
  .together,.authors span {white-space:nowrap}
 }
 @container (max-width:17.625rem) {
+ .nav-menu.is-open {grid-template-columns:1fr}
  .hero-actions,.contact-links {justify-content:flex-start; gap:0 12px; margin-inline:0}
  .hero-actions {display:grid; grid-template-columns:auto 1fr; column-gap:14px}
- .hero-actions a:last-child,.hero-actions a:first-child {justify-content:flex-start}
+ .hero-actions a:first-child,.hero-actions a:last-child {justify-content:flex-start}
  .hero-actions a:first-child {padding-left:0}
  .hero-actions a:last-child {margin-right:0}
  .hero-actions a {justify-content:flex-start}
- .hero-actions a:nth-child(2) {min-width:44px}
  .hero-photo {width:24%; margin-left:10px}
  .news-list li {display:block}
  .news-list time {display:block}
@@ -321,4 +362,21 @@ footer {text-align:center; padding-block:17px; color:var(--secondary); font-size
  .position,.period {grid-column:1/-1}
  .hero-actions {display:flex; flex-wrap:wrap}
  .hero-actions a {min-width:44px}
+}
+
+
+/* Short, wide touch viewports: make room for the profile without shrinking type. */
+@media (orientation:landscape) and (max-height:500px) {
+ .nav-shell {min-height:56px}
+ .site-name {font-size:1.72rem}
+ .hero {padding-block:16px}
+ .hero-photo {max-width:150px; justify-self:end}
+ .hero-copy {font-size:1rem; line-height:1.42}
+ .news-section {padding-block:16px}
+ .news-toggle {top:12px}
+ .news-list.is-collapsible:not(.is-expanded) li:nth-child(n+3) {display:none}
+ .hero-actions a::after {display:none}
+}
+@media (max-width:350px) {
+ .hero-actions {column-gap:2px}
 }
