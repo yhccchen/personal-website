@@ -23,7 +23,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        window.matchMedia("(min-width: 721px)").addEventListener("change", closeMenu);
+        // Clear the expanded state when the full navigation becomes visible.
+        new ResizeObserver(() => {
+            if (toggle.offsetWidth === 0) closeMenu();
+        }).observe(toggle);
     }
 
     links.forEach((link) => {
@@ -54,8 +57,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const label = newsToggle.querySelector("span");
             if (label) {
-                label.textContent = isExpanded ? "Show less" : "Show more";
+                label.textContent = isExpanded ? "Show less" : "View all";
             }
         });
     }
 });
+const awardButton=document.querySelector('#awards button');
+const extraAwards=document.querySelector('#more');
+awardButton.hidden=false;
+extraAwards.hidden=true;
+awardButton.onclick=()=>{
+  extraAwards.hidden=!extraAwards.hidden;
+  awardButton.setAttribute('aria-expanded',String(!extraAwards.hidden));
+  awardButton.textContent=extraAwards.hidden?'View all':'Show less';
+};
+function expandTarget(){
+  const target=document.getElementById(location.hash.slice(1));
+  if(target?.matches('details')) target.open=true;
+}
+window.addEventListener('hashchange',expandTarget);
+expandTarget();
